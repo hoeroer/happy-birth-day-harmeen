@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Harmeen — A Celestial Birthday Keepsake ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Luxury Typography: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       ROOT TOKENS & MIDNIGHT VELVET PALETTE
+       ========================================= */
+    :root {
+      --bg-obsidian: #0a0612;
+      --bg-velvet: #150b24;
+      --rose-gold: #f4b6c2;
+      --rose-deep: #e8a598;
+      --champagne: #ffd89b;
+      --card-surface: rgba(20, 12, 34, 0.72);
+      --border-rose: rgba(244, 182, 194, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fdf4f6;
+      background: radial-gradient(circle at 50% 18%, #1e1035 0%, #0e0819 52%, #07040d 100%);
+      background-attachment: fixed;
+      scroll-behavior: smooth;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-calligraphy {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* =========================================
+       FULLSCREEN CELESTIAL CANVAS
+       ========================================= */
+    #celestial-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================
+       ROSE-GOLD & CHAMPAGNE SHIMMER TEXT
+       ========================================= */
+    .shimmer-rose-gold {
+      background: linear-gradient(
+        115deg,
+        #f4b6c2 0%,
+        #ffd89b 28%,
+        #ffffff 48%,
+        #e8a598 70%,
+        #f4b6c2 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 5s linear infinite;
+      filter: drop-shadow(0 0 16px rgba(244, 182, 194, 0.28));
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* =========================================
+       1. WAX-SEALED VELVET ENVELOPE INTRO
+       ========================================= */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 45%, rgba(28, 15, 48, 0.92) 0%, rgba(10, 6, 18, 0.97) 75%);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #envelope-overlay.unlocked {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(88vw, 350px);
+      height: min(58vw, 232px);
+      perspective: 1200px;
+      margin: 0 auto;
+    }
+
+    .velvet-envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+        linear-gradient(145deg, #271342 0%, #160a28 55%, #0f061c 100%);
+      border: 1px solid rgba(244, 182, 194, 0.35);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(244, 182, 194, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    /* Inner sliding keepsake card preview */
+    .envelope-card-insert {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 84%;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #fff6f8 0%, #f9e3e8 100%);
+      border: 1px solid #e8a598;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #261138;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .velvet-envelope.opened .envelope-card-insert {
+      transform: translateY(-68%);
+    }
+
+    /* Bottom & Side Envelope Pocket Folds */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(35, 17, 60, 0.96) 0%, rgba(19, 9, 35, 0.99) 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-top: 1px solid rgba(244, 182, 194, 0.3);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(28, 13, 49, 0.92) 0%, transparent 48%, rgba(28, 13, 49, 0.92) 100%);
+      clip-path: polygon(0 0, 50% 52%, 0 100%, 100% 100%, 50% 52%, 100% 0);
+    }
+
+    /* Gold trim accent line along pocket V */
+    .pocket-trim {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Top Triangular Velvet Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #321954 0%, #1d0e33 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1);
+      z-index: 5;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .velvet-envelope.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Embossed Golden "H" Wax Seal */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      z-index: 6;
+      cursor: pointer;
+      border: none;
+      background: radial-gradient(circle at 32% 28%, #ffe7b3 0%, #e5a94c 42%, #b57322 85%, #8a5111 100%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(255, 216, 155, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(92, 50, 7, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealBreathe 2.8s ease-in-out infinite;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .wax-seal-btn::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(112, 62, 10, 0.55);
+      box-shadow: inset 0 1px 2px rgba(255, 245, 215, 0.6);
+    }
+
+    .wax-seal-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.85rem;
+      color: #5a3006;
+      text-shadow: 0 1px 1px rgba(255, 242, 204, 0.75);
+      line-height: 1;
+    }
+
+    @keyframes sealBreathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 216, 155, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.07);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), 0 0 34px rgba(255, 216, 155, 0.75), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      }
+    }
+
+    .wax-seal-btn.cracked {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.35) rotate(14deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       2. 3D TILT HOLOGRAPHIC KEEPSAKE CARD
+       ========================================= */
+    .tilt-wrapper {
+      perspective: 1100px;
+    }
+
+    .holo-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(28, 16, 46, 0.82) 0%, rgba(14, 8, 25, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-rose);
+      border-radius: 1.75rem;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(244, 182, 194, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Dynamic Holographic Sheen Layer */
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 216, 155, 0.22) 0%,
+        rgba(244, 182, 194, 0.14) 28%,
+        rgba(192, 132, 252, 0.06) 52%,
+        transparent 75%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    /* Ornamental Corner Filigree */
+    .corner-ornament {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: 3;
+    }
+
+    /* =========================================
+       3. ROSE-GOLD FOIL SCRATCH-OFF CARD
+       ========================================= */
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 216, 155, 0.42);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5), 0 6px 20px rgba(0, 0, 0, 0.35);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #26123d 0%, #120820 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* =========================================
+       4. CONSTELLATION WISH MAKER & LANTERN ORB
+       ========================================= */
+    .constellation-box {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      border-radius: 1.35rem;
+      background: radial-gradient(circle at 50% 45%, rgba(36, 19, 62, 0.7) 0%, rgba(10, 6, 18, 0.92) 100%);
+      border: 1px solid rgba(244, 182, 194, 0.25);
+      overflow: hidden;
+    }
+
+    .star-node {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .star-node-core {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(244, 182, 194, 0.35);
+      border: 1.5px solid rgba(255, 216, 155, 0.65);
+      box-shadow: 0 0 10px rgba(244, 182, 194, 0.35);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: nodePulse 2.2s ease-in-out infinite;
+    }
+
+    .star-node.lit .star-node-core {
+      width: 15px;
+      height: 15px;
+      background: #fff8e7;
+      border-color: #ffd89b;
+      box-shadow: 0 0 14px #ffd89b, 0 0 28px #f4b6c2;
+      animation: none;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    /* Celestial Candle Orb -> Sky Lantern */
+    .candle-orb-btn {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 216, 155, 0.55);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 232, 179, 0.35) 0%, rgba(244, 182, 194, 0.14) 60%, rgba(16, 9, 28, 0.8) 100%);
+      box-shadow: 0 0 30px rgba(255, 216, 155, 0.35), inset 0 0 18px rgba(255, 216, 155, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .candle-orb-btn:active {
+      transform: scale(0.94);
+    }
+
+    .orb-flame {
+      width: 18px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(ellipse at 50% 72%, #ffffff 0%, #fff0b3 40%, #f59e0b 85%, rgba(244, 114, 182, 0.8) 100%);
+      box-shadow: 0 0 16px #ffd89b, 0 0 34px rgba(255, 184, 77, 0.8);
+      animation: flameDance 0.22s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .orb-flame.extinguished {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flameDance {
+      0% { transform: scale(1, 1) rotate(-3deg); }
+      100% { transform: scale(0.92, 1.09) rotate(3deg); }
+    }
+
+    /* Section staggered entrance */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .music-active-ring {
+      animation: ringGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes ringGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 182, 194, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 182, 194, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-300/30 selection:text-amber-100">
+
+  <!-- Fullscreen Starry Night Sky, Constellation Particles & Sky Lanterns Canvas -->
+  <canvas id="celestial-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Ethereal Music-Box Toggle -->
+  <button
+    id="audio-toggle-btn"
+    type="button"
+    aria-label="Toggle Lullaby Music"
+    class="fixed top-4 right-4 z-50 rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium tracking-wide text-rose-100 border border-rose-200/30 bg-[#180d2b]/80 backdrop-blur-md hover:bg-rose-200/15 transition-all active:scale-95"
+  >
+    <span id="audio-icon" class="text-sm">✦</span>
+    <span id="audio-label">Lullaby Off</span>
+  </button>
+
+  <!-- =========================================
+       1. WAX-SEALED VELVET ENVELOPE INTRO
+       ========================================= -->
+  <section id="envelope-overlay" aria-label="Sealed Birthday Envelope for Harmeen">
+    <div class="text-center max-w-sm w-full flex flex-col items-center">
+      <p class="uppercase tracking-[0.28em] text-[11px] sm:text-xs text-rose-200/75 mb-3">
+        A Celestial Keepsake
+      </p>
+
+      <h1 class="font-calligraphy shimmer-rose-gold mb-7" style="font-size: clamp(2.6rem, 9vw, 3.7rem); line-height: 1.15;">
+        For Harmeen
+      </h1>
+
+      <!-- 3D Velvet Envelope -->
+      <div class="envelope-stage mb-8">
+        <div id="velvet-envelope" class="velvet-envelope">
+          <!-- Sliding Card Preview -->
+          <div class="envelope-card-insert">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-rose-800/70 mb-1">Happy Birthday</span>
+            <p class="font-editorial italic font-semibold text-xl text-[#2a123d]">Dearest Harmeen ✨</p>
+          </div>
+
+          <!-- Pocket Folds -->
+          <div class="envelope-pocket"></div>
+
+          <!-- Subtle Rose-Gold V Trim SVG -->
+          <svg class="pocket-trim" viewBox="0 0 350 232" fill="none" preserveAspectRatio="none">
+            <path d="M2 2 L175 122 L348 2" stroke="rgba(244, 182, 194, 0.38)" stroke-width="1.2" />
+            <path d="M2 230 L175 108 L348 230" stroke="rgba(255, 216, 155, 0.25)" stroke-width="1" />
+          </svg>
+
+          <!-- Top Velvet Flap -->
+          <div class="envelope-flap"></div>
+
+          <!-- Embossed Golden "H" Wax Seal -->
+          <button
+            id="wax-seal-btn"
+            type="button"
+            class="wax-seal-btn"
+            aria-label="Tap to break wax seal and open card"
+          >
+            <span class="wax-seal-letter">H</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-rose-100/80 tracking-wide mb-1.5">
+        Tap the golden <span class="text-amber-200 font-semibold">H</span> wax seal to break the seal
+      </p>
+      <p class="text-[11px] text-rose-200/50">
+        Touch &amp; drag across the sky anytime for stardust
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================
+       MAIN LUXURY KEEPSAKE EXPERIENCE
+       ========================================= -->
+  <main id="keepsake-main" class="relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pt-16 pb-24 hidden">
+
+    <!-- 2. 3D TILT HOLOGRAPHIC BIRTHDAY CARD -->
+    <section class="tilt-wrapper mb-8 reveal-section">
+      <article id="holo-card" class="holo-card p-6 sm:p-9">
+        <!-- Dynamic Holographic Sheen -->
+        <div id="holo-sheen" class="holo-sheen"></div>
+
+        <!-- Rose-Gold Corner Filigree Ornaments -->
+        <svg class="corner-ornament top-3.5 left-3.5" viewBox="0 0 40 40" fill="none">
+          <path d="M2 30 V8 C2 4.686 4.686 2 8 2 H30" stroke="#ffd89b" stroke-width="1.2" />
+          <circle cx="8" cy="8" r="2" fill="#f4b6c2" />
+        </svg>
+        <svg class="corner-ornament top-3.5 right-3.5" viewBox="0 0 40 40" fill="none">
+          <path d="M38 30 V8 C38 4.686 35.314 2 32 2 H10" stroke="#ffd89b" stroke-width="1.2" />
+          <circle cx="32" cy="8" r="2" fill="#f4b6c2" />
+        </svg>
+        <svg class="corner-ornament bottom-3.5 left-3.5" viewBox="0 0 40 40" fill="none">
+          <path d="M2 10 V32 C2 35.314 4.686 38 8 38 H30" stroke="#ffd89b" stroke-width="1.2" />
+          <circle cx="8" cy="32" r="2" fill="#f4b6c2" />
+        </svg>
+        <svg class="corner-ornament bottom-3.5 right-3.5" viewBox="0 0 40 40" fill="none">
+          <path d="M38 10 V32 C38 35.314 35.314 38 32 38 H10" stroke="#ffd89b" stroke-width="1.2" />
+          <circle cx="32" cy="32" r="2" fill="#f4b6c2" />
+        </svg>
+
+        <div class="relative z-10 text-center">
+          <p class="uppercase tracking-[0.28em] text-[11px] text-amber-200/80 mb-2">
+            ✦ Written in the Stars ✦
+          </p>
+
+          <h1 class="font-editorial font-semibold text-rose-100 leading-tight mb-1" style="font-size: clamp(2.1rem, 7vw, 3.1rem);">
+            Happy Birthday,
+          </h1>
+          <div class="font-calligraphy shimmer-rose-gold mb-5" style="font-size: clamp(3rem, 11vw, 4.4rem); line-height: 1.1;">
+            Harmeen
+          </div>
+
+          <div class="w-20 h-[1px] mx-auto mb-6 bg-gradient-to-r from-transparent via-amber-200/60 to-transparent"></div>
+
+          <p class="font-editorial italic text-rose-50/95 leading-relaxed mb-4" style="font-size: clamp(1.15rem, 3.8vw, 1.38rem);">
+            “Some souls carry a quiet magic that makes every room warmer and every ordinary moment feel rare.”
+          </p>
+
+          <p class="text-xs sm:text-sm text-rose-100/80 leading-relaxed mb-6 font-light">
+            May this year wrap you in golden mornings, effortless laughter, bold dreams that bloom effortlessly, and love that always finds its way back to you. Keep shining just as you are.
+          </p>
+
+          <!-- 3. INTERACTIVE ROSE-GOLD FOIL SCRATCH-OFF SECRET WISH -->
+          <div class="mt-4 pt-5 border-t border-rose-200/15">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-amber-200/85">
+                Secret Golden Foil Wish
+              </span>
+              <span id="scratch-status" class="text-[11px] text-rose-200/65">
+                Rub to reveal ✨
+              </span>
+            </div>
+
+            <div class="scratch-container" id="scratch-wrapper">
+              <div class="scratch-secret">
+                <p class="font-editorial italic text-amber-200 text-base sm:text-lg leading-snug">
+                  “Your brightest chapter begins tonight — may every silent wish in your heart come true, Harmeen.”
+                </p>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rose-200/70 mt-1">
+                  ✦ Sealed Forever ✦
+                </span>
+              </div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+          </div>
+
+          <p class="font-editorial italic text-amber-200/90 text-right mt-5 text-base">
+            — Forever celebrating you 💖
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. CONSTELLATION WISH MAKER & SKY LANTERNS -->
+    <section class="holo-card p-6 sm:p-8 reveal-section">
+      <div class="text-center mb-5">
+        <p class="uppercase tracking-[0.24em] text-[11px] text-amber-200/80 mb-1">
+          Interactive Night Sky
+        </p>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-rose-100">
+          Light Harmeen’s Constellation
+        </h2>
+        <p id="constellation-hint" class="text-xs sm:text-sm text-rose-200/75 mt-1">
+          Tap each glowing star node to connect the celestial <span class="text-amber-200 font-semibold">“H”</span>
+        </p>
+      </div>
+
+      <!-- Constellation Interactive Frame -->
+      <div id="constellation-box" class="constellation-box mb-6">
+        <svg id="constellation-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 240" preserveAspectRatio="none">
+          <defs>
+            <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="constellation-lines" filter="url(#starGlow)"></g>
+        </svg>
+        <!-- Star nodes injected via JS -->
+      </div>
+
+      <!-- Celestial Candle Orb -> Floating Sky Lanterns -->
+      <div class="flex flex-col items-center text-center pt-2">
+        <button
+          id="candle-orb-btn"
+          type="button"
+          class="candle-orb-btn mb-3"
+          aria-label="Make a wish and release sky lanterns"
+        >
+          <div id="orb-flame" class="orb-flame"></div>
+        </button>
+
+        <p id="orb-title" class="font-editorial text-lg sm:text-xl text-amber-200 font-medium">
+          Make a Wish &amp; Blow the Star-Candle
+        </p>
+        <p id="orb-subtitle" class="text-xs text-rose-200/70 max-w-xs mt-1">
+          Tap the glowing flame to release golden sky lanterns into the midnight sky
+        </p>
+      </div>
+    </section>
+
+    <footer class="text-center mt-10 reveal-section">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-rose-200/45">
+        Crafted in Midnight Velvet &amp; Rose Gold for Harmeen
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================
+       1. CELESTIAL CANVAS (STARS, SHOOTING STARS,
+          INTERACTIVE TOUCH STARDUST & SKY LANTERNS)
+       ========================================= */
+    const canvas = document.getElementById('celestial-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let bgStars = [];
+    let shootingStars = [];
+    let magicParticles = [];
+    let skyLanterns = [];
+
+    function resizeCelestialCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initBackgroundStars();
+    }
+
+    function initBackgroundStars() {
+      const count = width < 640 ? 65 : 115;
+      bgStars = [];
+      for (let i = 0; i < count; i++) {
+        bgStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+          tint: Math.random() > 0.7 ? '#ffd89b' : (Math.random() > 0.5 ? '#f4b6c2' : '#ffffff')
+        });
+      }
+    }
+
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * width * 0.85,
+        y: Math.random() * height * 0.35,
+        len: Math.random() * 90 + 60,
+        speed: Math.random() * 8 + 9,
+        angle: Math.PI / 5 + (Math.random() - 0.5) * 0.15,
+        alpha: 1
+      });
+    }
+
+    // Golden & Rose-Gold Stardust Burst / Trail
+    function spawnStardust(x, y, count = 12, speedScale = 1) {
+      const tints = ['#ffd89b', '#f4b6c2', '#ffffff', '#e8a598'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (Math.random() * 2.8 + 0.6) * speedScale;
+        magicParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.3,
+          size: Math.random() * 2.6 + 1,
+          color: tints[Math.floor(Math.random() * tints.length)],
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.012
+        });
+      }
+    }
+
+    // Floating Warm Sky Lanterns
+    function releaseSkyLanterns(count = 7) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          skyLanterns.push({
+            x: width * (0.18 + Math.random() * 0.64),
+            y: height + 30,
+            vy: -(Math.random() * 1.1 + 0.9),
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.012,
+            scale: Math.random() * 0.35 + 0.75,
+            alpha: 0.95
+          });
+        }, i * 240);
+      }
+    }
+
+    function drawSkyLantern(lantern) {
+      ctx.save();
+      ctx.translate(lantern.x, lantern.y);
+      ctx.scale(lantern.scale, lantern.scale);
+      ctx.globalAlpha = lantern.alpha;
+
+      // Soft warm outer halo
+      const halo = ctx.createRadialGradient(0, 0, 4, 0, 0, 38);
+      halo.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
+      halo.addColorStop(0.5, 'rgba(244, 162, 130, 0.2)');
+      halo.addColorStop(1, 'rgba(244, 162, 130, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lantern body
+      const bodyGrad = ctx.createLinearGradient(0, -18, 0, 16);
+      bodyGrad.addColorStop(0, '#ffd89b');
+      bodyGrad.addColorStop(0.6, '#f4978e');
+      bodyGrad.addColorStop(1, '#c96480');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(-11, -16);
+      ctx.lineTo(11, -16);
+      ctx.lineTo(8, 14);
+      ctx.lineTo(-8, 14);
+      ctx.closePath();
+      ctx.fill();
+
+      // Inner flame core
+      ctx.fillStyle = '#fff9e6';
+      ctx.beginPath();
+      ctx.arc(0, 8, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    let lastShotTime = 0;
+    function renderCelestialLoop(timestamp) {
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Twinkling background stars
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const currentAlpha = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = currentAlpha;
+        ctx.fillStyle = s.tint;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Periodic shooting stars
+      if (timestamp - lastShotTime > 4600) {
+        lastShotTime = timestamp;
+        if (Math.random() > 0.25) spawnShootingStar();
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        ss.x += Math.cos(ss.angle) * ss.speed;
+        ss.y += Math.sin(ss.angle) * ss.speed;
+        ss.alpha -= 0.016;
+
+        if (ss.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const tailX = ss.x - Math.cos(ss.angle) * ss.len;
+        const tailY = ss.y - Math.sin(ss.angle) * ss.len;
+        const grad = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 232, 185, ${ss.alpha})`);
+        grad.addColorStop(1, 'rgba(244, 182, 194, 0)');
+
+        ctx.save();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ss.x, ss.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Sky Lanterns
+      for (let i = skyLanterns.length - 1; i >= 0; i--) {
+        const l = skyLanterns[i];
+        l.y += l.vy;
+        l.swayPhase += l.swaySpeed;
+        l.x += Math.sin(l.swayPhase) * 0.45;
+        if (l.y < 120) l.alpha -= 0.008;
+
+        if (l.alpha <= 0 || l.y < -50) {
+          skyLanterns.splice(i, 1);
+          continue;
+        }
+        drawSkyLantern(l);
+      }
+
+      // 4. Touch/Mouse Stardust Particles
+      for (let i = magicParticles.length - 1; i >= 0; i--) {
+        const p = magicParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          magicParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderCelestialLoop);
+    }
+
+    // Respond to touch and pointer movement with subtle stardust
+    let lastTrailTime = 0;
+    function handlePointerTrail(x, y) {
+      const now = performance.now();
+      if (now - lastTrailTime > 32) {
+        lastTrailTime = now;
+        spawnStardust(x, y, 3, 0.45);
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => handlePointerTrail(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointerTrail(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    /* =========================================
+       2. ETHEREAL WEB AUDIO MUSIC-BOX LULLABY
+       ========================================= */
+    let audioCtx = null;
+    let isPlayingLullaby = false;
+    let lullabyTimeout = null;
+    let notePointer = 0;
+
+    // Gentle music-box "Happy Birthday" arranged in delicate celesta tones
+    const lullabyScore = [
+      [523.25, 360], [523.25, 200], [587.33, 560], [523.25, 560], [698.46, 560], [659.25, 1000],
+      [523.25, 360], [523.25, 200], [587.33, 560], [523.25, 560], [783.99, 560], [698.46, 1000],
+      [523.25, 360], [523.25, 200], [1046.50, 560], [880.00, 560], [698.46, 560], [659.25, 560], [587.33, 880],
+      [932.33, 360], [932.33, 200], [880.00, 560], [698.46, 560], [783.99, 560], [698.46, 1200]
+    ];
+
+    function triggerCelestaNote(freq, durMs) {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        const gain2 = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain1.gain.setValueAtTime(0.0008, now);
+        gain1.gain.exponentialRampToValueAtTime(0.085, now + 0.025);
+        gain1.gain.exponentialRampToValueAtTime(0.0005, now + durMs / 1000 + 0.35);
+
+        gain2.gain.setValueAtTime(0.0005, now);
+        gain2.gain.exponentialRampToValueAtTime(0.018, now + 0.015);
+        gain2.gain.exponentialRampToValueAtTime(0.0003, now + (durMs / 1000) * 0.6);
+
+        osc1.connect(gain1);
+        osc2.connect(gain2);
+        gain1.connect(audioCtx.destination);
+        gain2.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durMs / 1000 + 0.4);
+        osc2.stop(now + durMs / 1000 + 0.4);
+      } catch (e) {
+        // Ignore restricted audio context errors
+      }
+    }
+
+    function playNextLullabyNote() {
+      if (!isPlayingLullaby) return;
+      const [freq, dur] = lullabyScore[notePointer];
+      triggerCelestaNote(freq, dur);
+      notePointer = (notePointer + 1) % lullabyScore.length;
+      lullabyTimeout = setTimeout(playNextLullabyNote, dur + 70);
+    }
+
+    function refreshAudioButton() {
+      const btn = document.getElementById('audio-toggle-btn');
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (isPlayingLullaby) {
+        icon.textContent = '♫';
+        label.textContent = 'Lullaby On';
+        btn.classList.add('music-active-ring');
+      } else {
+        icon.textContent = '✦';
+        label.textContent = 'Lullaby Off';
+        btn.classList.remove('music-active-ring');
+      }
+    }
+
+    function startLullaby() {
+      try {
+        const AudioContextRef = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx && AudioContextRef) {
+          audioCtx = new AudioContextRef();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!isPlayingLullaby) {
+          isPlayingLullaby = true;
+          refreshAudioButton();
+          playNextLullabyNote();
+        }
+      } catch (e) {
+        isPlayingLullaby = false;
+        refreshAudioButton();
+      }
+    }
+
+    function toggleLullaby() {
+      if (isPlayingLullaby) {
+        isPlayingLullaby = false;
+        if (lullabyTimeout) clearTimeout(lullabyTimeout);
+        refreshAudioButton();
+      } else {
+        startLullaby();
+      }
+    }
+
+    /* =========================================
+       3. ENVELOPE UNLOCK & REVEAL FLOW
+       ========================================= */
+    function initEnvelopeFlow() {
+      const sealBtn = document.getElementById('wax-seal-btn');
+      const envelope = document.getElementById('velvet-envelope');
+      const overlay = document.getElementById('envelope-overlay');
+      const main = document.getElementById('keepsake-main');
+      const audioBtn = document.getElementById('audio-toggle-btn');
+
+      audioBtn.addEventListener('click', toggleLullaby);
+
+      let unlocked = false;
+      sealBtn.addEventListener('click', () => {
+        if (unlocked) return;
+        unlocked = true;
+
+        const rect = sealBtn.getBoundingClientRect();
+        spawnStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, 1.8);
+
+        sealBtn.classList.add('cracked');
+        startLullaby();
+
+        setTimeout(() => {
+          envelope.classList.add('opened');
+        }, 220);
+
+        setTimeout(() => {
+          overlay.classList.add('unlocked');
+          main.classList.remove('hidden');
+          initScratchCard();
+
+          const sections = main.querySelectorAll('.reveal-section');
+          sections.forEach((sec, idx) => {
+            setTimeout(() => sec.classList.add('in-view'), 140 + idx * 180);
+          });
+
+          setTimeout(() => {
+            overlay.style.display = 'none';
+          }, 900);
+        }, 1050);
+      });
+    }
+
+    /* =========================================
+       4. 3D TILT HOLOGRAPHIC KEEPSAKE CARD
+       ========================================= */
+    function initHoloTilt() {
+      const card = document.getElementById('holo-card');
+      const sheen = document.getElementById('holo-sheen');
+
+      function applyTilt(clientX, clientY) {
+        const rect = card.getBoundingClientRect();
+        const relX = (clientX - rect.left) / rect.width;
+        const relY = (clientY - rect.top) / rect.height;
+        const clampedX = Math.max(0, Math.min(1, relX));
+        const clampedY = Math.max(0, Math.min(1, relY));
+
+        const rotateY = (clampedX - 0.5) * 9;
+        const rotateX = (0.5 - clampedY) * 9;
+
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        sheen.style.setProperty('--mx', `${(clampedX * 100).toFixed(1)}%`);
+        sheen.style.setProperty('--my', `${(clampedY * 100).toFixed(1)}%`);
+      }
+
+      function resetTilt() {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      }
+
+      card.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+      card.addEventListener('mouseleave', resetTilt);
+
+      card.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          // Don't tilt while scratching the foil box
+          if (e.target && e.target.id === 'scratch-canvas') return;
+          applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      card.addEventListener('touchend', resetTilt);
+    }
+
+    /* =========================================
+       5. ROSE-GOLD FOIL SCRATCH-OFF CANVAS
+       ========================================= */
+    function initScratchCard() {
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const wrapper = document.getElementById('scratch-wrapper');
+      const statusLabel = document.getElementById('scratch-status');
+      if (!scratchCanvas || !wrapper) return;
+
+      const sCtx = scratchCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+
+      scratchCanvas.width = w * dpr;
+      scratchCanvas.height = h * dpr;
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Paint metallic rose-gold & champagne foil
+      const foilGrad = sCtx.createLinearGradient(0, 0, w, h);
+      foilGrad.addColorStop(0, '#e8a598');
+      foilGrad.addColorStop(0.28, '#ffd89b');
+      foilGrad.addColorStop(0.55, '#f4b6c2');
+      foilGrad.addColorStop(0.82, '#f7c98b');
+      foilGrad.addColorStop(1, '#d98a9c');
+
+      sCtx.fillStyle = foilGrad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Subtle foil shimmer flecks
+      for (let i = 0; i < 90; i++) {
+        sCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.22)' : 'rgba(120,60,75,0.12)';
+        sCtx.beginPath();
+        sCtx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Foil instruction text
+      sCtx.fillStyle = '#3b1834';
+      sCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.textBaseline = 'middle';
+      sCtx.fillText('✦  Scratch Rose-Gold Foil Here  ✦', w / 2, h / 2);
+
+      let isScratching = false;
+      let isRevealed = false;
+      let strokeCount = 0;
+
+      function scratchAt(clientX, clientY) {
+        if (isRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(x, y, 22, 0, Math.PI * 2);
+        sCtx.fill();
+
+        strokeCount++;
+        if (strokeCount % 4 === 0) {
+          spawnStardust(clientX, clientY, 4, 0.7);
+        }
+
+        // Check cleared percentage periodically
+        if (strokeCount % 14 === 0) {
+          checkScratchProgress();
+        }
+      }
+
+      function checkScratchProgress() {
+        try {
+          const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+          let transparentPixels = 0;
+          const step = 32; // Sample every 8th pixel for 60fps mobile performance
+          for (let i = 3; i < imgData.length; i += step) {
+            if (imgData[i] === 0) transparentPixels++;
+          }
+          const totalSampled = imgData.length / step;
+          if (transparentPixels / totalSampled > 0.44) {
+            isRevealed = true;
+            scratchCanvas.style.opacity = '0';
+            scratchCanvas.style.pointerEvents = 'none';
+            statusLabel.textContent = 'Wish Unlocked ✨';
+            const rect = wrapper.getBoundingClientRect();
+            spawnStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, 28, 1.3);
+          }
+        } catch (err) {
+          // Fallback if getImageData is restricted
+        }
+      }
+
+      scratchCanvas.addEventListener('mousedown', (e) => {
+        isScratching = true;
+        scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isScratching) scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        isScratching = false;
+      });
+
+      scratchCanvas.addEventListener('touchstart', (e) => {
+        isScratching = true;
+        if (e.touches && e.touches[0]) {
+          scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      scratchCanvas.addEventListener('touchmove', (e) => {
+        if (isScratching && e.touches && e.touches[0]) {
+          scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      scratchCanvas.addEventListener('touchend', () => {
+        isScratching = false;
+      });
+    }
+
+    /* =========================================
+       6. CONSTELLATION "H" WISH MAKER & LANTERN ORB
+       ========================================= */
+    function initConstellationAndLantern() {
+      const box = document.getElementById('constellation-box');
+      const linesGroup = document.getElementById('constellation-lines');
+      const hint = document.getElementById('constellation-hint');
+
+      // 7 star nodes forming an elegant celestial "H" (coordinates in 300x240 viewBox)
+      const nodes = [
+        { id: 0, x: 92, y: 46 },   // Top-left
+        { id: 1, x: 92, y: 120 },  // Mid-left
+        { id: 2, x: 92, y: 194 },  // Bottom-left
+        { id: 3, x: 150, y: 120 }, // Center bridge
+        { id: 4, x: 208, y: 46 },  // Top-right
+        { id: 5, x: 208, y: 120 }, // Mid-right
+        { id: 6, x: 208, y: 194 }  // Bottom-right
+      ];
+
+      // Constellation segments connecting the "H"
+      const edges = [
+        [0, 1], [1, 2],
+        [1, 3], [3, 5],
+        [4, 5], [5, 6]
+      ];
+
+      const litSet = new Set();
+      const drawnEdges = new Set();
+      let constellationCompleted = false;
+
+      function updateLines() {
+        edges.forEach(([a, b], idx) => {
+          if (litSet.has(a) && litSet.has(b) && !drawnEdges.has(idx)) {
+            drawnEdges.add(idx);
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', nodes[a].x);
+            line.setAttribute('y1', nodes[a].y);
+            line.setAttribute('x2', nodes[b].x);
+            line.setAttribute('y2', nodes[b].y);
+            line.setAttribute('stroke', '#ffd89b');
+            line.setAttribute('stroke-width', '2.2');
+            line.setAttribute('stroke-linecap', 'round');
+            linesGroup.appendChild(line);
+          }
+        });
+
+        if (litSet.size === nodes.length && !constellationCompleted) {
+          constellationCompleted = true;
+          hint.innerHTML = '✨ <span class="text-amber-200 font-medium">Harmeen’s Constellation is Shining!</span> ✨';
+          const rect = box.getBoundingClientRect();
+          spawnStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, 48, 1.6);
+          releaseSkyLanterns(5);
+        }
+      }
+
+      nodes.forEach((node) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-node';
+        btn.style.left = `${(node.x / 300) * 100}%`;
+        btn.style.top = `${(node.y / 240) * 100}%`;
+        btn.setAttribute('aria-label', `Light star ${node.id + 1}`);
+
+        const core = document.createElement('span');
+        core.className = 'star-node-core';
+        btn.appendChild(core);
+
+        btn.addEventListener('click', () => {
+          if (!litSet.has(node.id)) {
+            litSet.add(node.id);
+            btn.classList.add('lit');
+            const rect = btn.getBoundingClientRect();
+            spawnStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, 1.1);
+            updateLines();
+          }
+        });
+
+        box.appendChild(btn);
+      });
+
+      // Celestial Candle Orb -> Sky Lanterns
+      const orbBtn = document.getElementById('candle-orb-btn');
+      const orbFlame = document.getElementById('orb-flame');
+      const orbTitle = document.getElementById('orb-title');
+      const orbSubtitle = document.getElementById('orb-subtitle');
+
+      let wishMade = false;
+      orbBtn.addEventListener('click', () => {
+        const rect = orbBtn.getBoundingClientRect();
+        spawnStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, 1.5);
+        releaseSkyLanterns(8);
+
+        if (!wishMade) {
+          wishMade = true;
+          orbFlame.classList.add('extinguished');
+          orbTitle.textContent = 'Your Wish is Floating to the Stars ✨';
+          orbSubtitle.textContent = 'Tap the orb again anytime to send more golden sky lanterns';
+        }
+      });
+    }
+
+    /* =========================================
+       7. INITIALIZE ON WINDOW LOAD
+       ========================================= */
+    window.addEventListener('resize', resizeCelestialCanvas);
+    window.onload = function () {
+      resizeCelestialCanvas();
+      requestAnimationFrame(renderCelestialLoop);
+      initEnvelopeFlow();
+      initHoloTilt();
+      initConstellationAndLantern();
+    };
+  </script>
+</body>
+</html>
